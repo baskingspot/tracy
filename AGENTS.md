@@ -33,7 +33,7 @@ module, the macros, or an `extern` declaration without running it.
 
 ## Rules
 
-- Lint with `ziglint-0-17`, not `ziglint`: the wrapper points ziglint at the 0.17 std, the minimum supported.
+- Format with `ziglint fmt` and lint with `ziglint`. `just fmt` and `just lint` run both.
 - `src/root.zig` is adapted code. Keep the `ziglint-ignore` comments on the lines that need them, and add a line to `THIRD_PARTY.md` when the adaptation grows.
 - Commit messages are one line, `area: summary`, and every commit is signed. Do not rewrite pushed history.
 - Gate commands on their exit codes, and claim only what you ran.

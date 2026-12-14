@@ -3,11 +3,11 @@
 
 const std = @import("std");
 
-pub const zone = @import("zone.zig");
-pub const memory = @import("memory.zig");
-pub const messages = @import("thread.zig");
-pub const plots = @import("plots.zig");
 pub const frame = @import("frame.zig");
+pub const memory = @import("memory.zig");
+pub const plots = @import("plots.zig");
+pub const messages = @import("thread.zig");
+pub const zone = @import("zone.zig");
 
 test {
     std.testing.refAllDecls(@This());

@@ -1,4 +1,5 @@
 const std = @import("std");
+
 const tracy = @import("tracy");
 
 test "a named allocator over an arena" {

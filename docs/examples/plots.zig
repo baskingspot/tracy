@@ -1,4 +1,5 @@
 const std = @import("std");
+
 const tracy = @import("tracy");
 
 test "a plot per series, a message per event" {

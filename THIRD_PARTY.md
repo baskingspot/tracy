@@ -33,8 +33,9 @@ The changes:
   free and an allocation, and reports a failed remap to the caller without
   writing a message for it.
 
-`src/root.zig` is checked by `zig fmt` and `ziglint` like the rest of `src/`. A
-ziglint rule that fires on the vendored shape names the line it exempts.
+`src/root.zig` is checked by `ziglint fmt` and `ziglint` like the rest of
+`src/`. A ziglint rule that fires on the vendored shape names the line it
+exempts.
 
 ## Tracy
 

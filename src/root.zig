@@ -9,12 +9,12 @@
 //! and `THIRD_PARTY.md` records what changed.
 
 const std = @import("std");
-const builtin = @import("builtin");
-const options = @import("tracy_options");
-
-const Allocator = std.mem.Allocator;
 const assert = std.debug.assert;
+const Allocator = std.mem.Allocator;
 const testing = std.testing;
+const builtin = @import("builtin");
+
+const options = @import("tracy_options");
 
 /// True when events are emitted. Tests force it false, so the suite runs on
 /// the no-op path even in a build with `-Denable=true`.

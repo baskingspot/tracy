@@ -1,4 +1,5 @@
 const std = @import("std");
+
 const tracy = @import("tracy");
 
 fn checksum(input: []const u8) u64 {

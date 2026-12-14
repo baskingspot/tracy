@@ -6,6 +6,7 @@
 //! the loopback listener, so every call is dropped locally.
 
 const std = @import("std");
+
 const tracy = @import("tracy");
 
 pub fn main() !void {
