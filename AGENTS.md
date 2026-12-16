@@ -8,7 +8,7 @@ Tracy profiler bindings for Zig: zones, plots, messages, and an allocator, compi
 
 ## Environment
 
-Zig 0.17, the current stable. The flake is the tool contract, from `baskingspot/nix`: `nix develop` provides Zig, `ziglint`, the docs shell, and the base tools, and nothing comes from the system PATH. The justfile is the command interface: `just test`, `just client`, `just lint`, `just ci`. CI runs `just ci`. Run `just fmt` before you commit.
+Zig 0.17, the current stable. The flake is the tool contract, from `baskingspot/nix`: direnv loads the dev shell from `.envrc`, which provides Zig, `ziglint`, the docs shell, and the base tools, and nothing comes from the system PATH. The shell is already in it, so run commands directly. For another directory's dev shell, use `direnv exec <dir> <command>`. The justfile is the command interface: `just test`, `just client`, `just lint`, `just ci`. CI runs `just ci`. Run `just fmt` before you commit.
 
 `just test` runs the module's tests and the guide's examples. `src/root.zig` forces `enable` false under `builtin.is_test`, so the suite always exercises the no-op path, even in a build with `-Denable=true`.
 

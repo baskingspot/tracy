@@ -72,7 +72,7 @@ exe.root_module.addImport("tracy", tracy.module("tracy"));
 just ci
 ```
 
-`nix develop` provides the toolchain and the site tools. `just` lists the recipes, and `just ci` runs what CI runs: the tests, the client lane, lint, and the site build. `just client` builds a program against the compiled C client and runs it, which is the only way to catch a mistake in the wiring. `just guide` serves the guide with live reload.
+Direnv loads the dev shell from `.envrc`, which provides the toolchain and the site tools. `just` lists the recipes, and `just ci` runs what CI runs: the tests, the client lane, lint, and the site build. `just client` builds a program against the compiled C client and runs it, which is the only way to catch a mistake in the wiring. `just guide` serves the guide with live reload.
 
 ## License
 
