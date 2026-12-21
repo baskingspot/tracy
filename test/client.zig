@@ -41,7 +41,7 @@ pub fn main() !void {
     const scratch = try named.allocator().alloc(u8, 64);
     defer named.allocator().free(scratch);
 
-    const thread = try std.Thread.spawn(.{}, worker, .{});
+    const thread: std.Thread = try .spawn(.{}, worker, .{});
     thread.join();
 }
 

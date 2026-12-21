@@ -10,6 +10,6 @@ fn worker() void {
 }
 
 test "name a thread from inside it" {
-    const thread = try std.Thread.spawn(.{}, worker, .{});
+    const thread: std.Thread = try .spawn(.{}, worker, .{});
     thread.join();
 }

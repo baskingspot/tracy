@@ -157,7 +157,7 @@ pub inline fn traceNamed(comptime src: std.builtin.SourceLocation, comptime name
 /// Wraps `allocator` so every allocation, free, and resize appears in the
 /// profiler's memory view. The child keeps no state beyond the parent.
 pub fn tracyAllocator(allocator: Allocator) TracyAllocator(null) {
-    return TracyAllocator(null).init(allocator);
+    return .init(allocator);
 }
 
 /// `tracyAllocator` with a name, which the memory view uses to group the
