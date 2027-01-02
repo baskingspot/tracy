@@ -5,6 +5,12 @@ All notable changes to tracy are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The Tracy C client is no longer vendored. `enable = true` fetches upstream
+  v0.15.1 as a lazy dependency, so the first enabled build needs network
+  access; a build with `enable` false still fetches nothing.
+
 ## [0.1.0] - 2026-11-18
 
 ### Added

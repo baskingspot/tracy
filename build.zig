@@ -125,6 +125,14 @@ fn module(
     const mod = if (name) |n| b.addModule(n, config) else b.createModule(config);
     if (!options.enable) return mod;
 
+    // Fetched only when the client is wanted. On the first configure pass it
+    // is not fetched yet, `dependencyLazy` reports that it is needed, and the
+    // build runner fetches it and reruns this script.
+    const client = b.dependencyLazy("tracy_client", .{
+        .target = target,
+        .optimize = optimize,
+    }) catch return mod;
+
     mod.addCMacro("TRACY_ENABLE", "1");
     if (options.only_localhost) {
         mod.addCMacro("TRACY_ONLY_LOCALHOST", "1");
@@ -132,12 +140,12 @@ fn module(
     }
     if (options.enable_on_demand) mod.addCMacro("TRACY_ON_DEMAND", "1");
 
-    // The client is vendored under vendor/tracy at the tag THIRD_PARTY.md
-    // records. TracyClient.cpp includes from both the root and public/.
-    mod.addIncludePath(b.path("vendor/tracy"));
-    mod.addIncludePath(b.path("vendor/tracy/public"));
+    // The archive URL in build.zig.zon carries the tag. Zig strips the
+    // archive's top-level directory, so paths start at the package root.
+    mod.addIncludePath(client.path(""));
+    mod.addIncludePath(client.path("public"));
     mod.addCSourceFile(.{
-        .file = b.path("vendor/tracy/public/TracyClient.cpp"),
+        .file = client.path("public/TracyClient.cpp"),
     });
 
     return mod;

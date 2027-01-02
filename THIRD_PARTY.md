@@ -18,12 +18,12 @@ The changes:
 - The module doc and a `///` comment on every public declaration.
 - `tracy_options` replaces the compiler's `build_options` module.
 - `callstack_depth` is a constant 10. The compiler makes it an option.
-- The message functions follow the C client's v0.15.0 API: `Severity`, `log`,
+- The message functions follow the C client's v0.15.1 API: `Severity`, `log`,
   and `logCopy` call `___tracy_emit_logString` and
   `___tracy_emit_logStringL`. `message`, `messageColor`, `messageCopy`, and
   `messageColorCopy` are those at `info` severity, which is what the compiler's
   functions emit. The v0.13 message symbols are gone from the client.
-- The memory `extern` declarations follow v0.15.0 and no longer pass the
+- The memory `extern` declarations follow v0.15.1 and no longer pass the
   `secure` argument, which the client dropped.
 - `___tracy_c_zone_context` carries the `connectionId` field that the client's
   header adds under `TRACY_ON_DEMAND`, so the Zig struct and the C struct agree
@@ -40,18 +40,22 @@ exempts.
 ## Tracy
 
 - Upstream: <https://github.com/wolfpld/tracy>
-- Vendored tag: v0.15.0
-- License: BSD 3-Clause, in `vendor/tracy/LICENSE`, kept verbatim
+- Pinned tag: v0.15.1, in `build.zig.zon`
+- License: BSD 3-Clause, in the fetched package's `LICENSE`, with the bundled
+  libbacktrace license in `public/libbacktrace/LICENSE`
 
-`vendor/tracy/public/` is a copy of the upstream `public/` directory, 88 files,
-and nothing else. A build with `enable` false never compiles it. When enabled,
-`build.zig` compiles `vendor/tracy/public/TracyClient.cpp` into the module and
-adds the macros that select the client's behavior.
+The C client is a dependency, not vendored code. `build.zig.zon` pins
+`tracy_client` with `.lazy = true`. `build.zig` requests it through
+`b.dependencyLazy` only when `enable` is true, so a build with `enable` false
+never fetches it. When enabled, `build.zig` compiles `public/TracyClient.cpp`
+into the module and adds the macros that select the client's behavior. The
+package's release tarball carries none of it.
 
-To move the vendored client to a new tag:
+Zig strips the archive's top-level directory, so paths start at
+`public/TracyClient.cpp` and the package hash covers those paths. To move the
+tag:
 
-1. Replace `vendor/tracy/public/` and `vendor/tracy/LICENSE` from the tag's
-   archive.
+1. Update the tag URL and hash in `build.zig.zon`.
 2. Read `public/tracy/TracyC.h` and compare the `___tracy_*` declarations and
    `___tracy_c_zone_context` with what `src/root.zig` declares. A changed
    argument list or struct layout is a Zig change, not a copy.

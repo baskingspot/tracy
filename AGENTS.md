@@ -4,7 +4,7 @@ Working notes for AI coding agents in baskingspot/tracy.
 
 ## What this is
 
-Tracy profiler bindings for Zig: zones, plots, messages, and an allocator, compiled out when disabled. The Zig half is adapted from the Zig compiler and ZLS; the C half is the upstream client, vendored under `vendor/tracy` and compiled only when `enable` is true.
+Tracy profiler bindings for Zig: zones, plots, messages, and an allocator, compiled out when disabled. The Zig half is adapted from the Zig compiler and ZLS; the C half is the upstream client, fetched as a lazy dependency and compiled only when `enable` is true.
 
 ## Environment
 
@@ -16,17 +16,18 @@ Zig 0.17, the current stable. The flake is the tool contract, from `baskingspot/
 
 The guide is `docs/content/_index.md` on the baskingspot docs theme. `just doc` builds the site into `zig-out/site/tracy/`, `just guide` serves it with live reload, and the API reference comes from docgen over `src/root.zig`. The guide's code blocks are files in `docs/examples/`, embedded with `load_data` and compiled by `just test`.
 
-## The vendored client
+## The C client
 
-`vendor/tracy/` is a verbatim copy of the upstream `public/` directory and its
-license, at the tag `THIRD_PARTY.md` records. Do not edit a file under it. To
-move the tag, follow the procedure in `THIRD_PARTY.md` and run `THIRD_PARTY.md`'s
-step 3 before you commit.
+`build.zig.zon` pins the upstream client as a lazy dependency named
+`tracy_client`, at the tag `THIRD_PARTY.md` records. `build.zig` requests it
+with `b.dependencyLazy` only when `enable` is true, so a build with `enable`
+false never fetches it. Zig strips the archive's top-level directory, so paths
+start at `public/TracyClient.cpp`.
 
 The client's C API is a compile-time contract. `public/tracy/TracyC.h` decides
 the argument lists of the `___tracy_*` functions and the layout of
 `___tracy_c_zone_context`, which changes under `TRACY_ON_DEMAND`. Read that
-header before you move the tag.
+header before you move the tag, and follow `THIRD_PARTY.md` to change it.
 
 `just client` is the only lane that sees the C half. Never change the options
 module, the macros, or an `extern` declaration without running it.
